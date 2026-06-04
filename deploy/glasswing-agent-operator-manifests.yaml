@@ -61,7 +61,7 @@ spec:
         - /usr/local/bin/glasswing-agent-operator
         - run
         - --v=2
-        image: quay.io/hoyho/gw-operator:latest
+        image: quay.io/glasswing/agent:latest
         imagePullPolicy: Always
         name: operator
         readinessProbe:

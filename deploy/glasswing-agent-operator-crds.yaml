@@ -3,14 +3,14 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.19.0
-  name: agents.operator.glasswing.cloud
+  name: agentstacks.operator.glasswing.cloud
 spec:
   group: operator.glasswing.cloud
   names:
-    kind: Agent
-    listKind: AgentList
-    plural: agents
-    singular: agent
+    kind: AgentStack
+    listKind: AgentStackList
+    plural: agentstacks
+    singular: agentstack
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -20,7 +20,7 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Agent holds glasswing agent configuration.
+        description: AgentStack holds glasswing agent configuration.
         properties:
           apiVersion:
             description: |-
@@ -57,8 +57,8 @@ spec:
                       Except for exceptional circumstances, this should be left empty.
                     type: string
                     x-kubernetes-validations:
-                    - message: Has to be a valid URL using https:// scheme.
-                      rule: url(self).getScheme() == 'https'
+                    - message: Has to be a valid URL using https:// or http:// scheme.
+                      rule: url(self).getScheme() in ['https', 'http']
                   providerTypes:
                     description: |-
                       providerTypes sets infra providers to use.
@@ -1080,6 +1080,7 @@ spec:
                   type: string
                 type: array
               replicas:
+                default: 1
                 description: |-
                   replicas represents the number of agent instances.
                   The instances use leader election and run in active/passive mode.
@@ -1312,8 +1313,9 @@ spec:
                           Except for exceptional circumstances, this should be left empty.
                         type: string
                         x-kubernetes-validations:
-                        - message: Has to be a valid URL using https:// scheme.
-                          rule: url(self).getScheme() == 'https'
+                        - message: Has to be a valid URL using https:// or http://
+                            scheme.
+                          rule: url(self).getScheme() in ['https', 'http']
                       providerTypes:
                         description: |-
                           providerTypes sets infra providers to use.
@@ -2341,6 +2343,7 @@ spec:
                       type: string
                     type: array
                   replicas:
+                    default: 1
                     description: |-
                       replicas represents the number of agent instances.
                       The instances use leader election and run in active/passive mode.
@@ -3506,6 +3509,9 @@ spec:
               metricsManagementState:
                 description: metricsManagementState is the desired management state
                   of the metrics stack.
+                enum:
+                - Managed
+                - Removed
                 type: string
               placement:
                 description: placement contains scheduling rules for all workloads
@@ -5628,6 +5634,9 @@ spec:
               vpaManagementState:
                 description: vpaManagementState is the desired management state of
                   the VPA stack.
+                enum:
+                - Managed
+                - Removed
                 type: string
             required:
             - agent
@@ -5717,14 +5726,14 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.19.0
-  name: metrics.operator.glasswing.cloud
+  name: metricsstacks.operator.glasswing.cloud
 spec:
   group: operator.glasswing.cloud
   names:
-    kind: Metrics
-    listKind: MetricsList
-    plural: metrics
-    singular: metrics
+    kind: MetricsStack
+    listKind: MetricsStackList
+    plural: metricsstacks
+    singular: metricsstack
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -5734,7 +5743,7 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: Metrics holds glasswing metrics configuration.
+        description: MetricsStack holds glasswing metrics configuration.
         properties:
           apiVersion:
             description: |-
@@ -6903,14 +6912,14 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.19.0
-  name: vpas.operator.glasswing.cloud
+  name: vpastacks.operator.glasswing.cloud
 spec:
   group: operator.glasswing.cloud
   names:
-    kind: VPA
-    listKind: VPAList
-    plural: vpas
-    singular: vpa
+    kind: VPAStack
+    listKind: VPAStackList
+    plural: vpastacks
+    singular: vpastack
   scope: Cluster
   versions:
   - additionalPrinterColumns:
@@ -6920,7 +6929,7 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: VPA holds glasswing VPA configuration.
+        description: VPAStack holds glasswing VPA configuration.
         properties:
           apiVersion:
             description: |-
